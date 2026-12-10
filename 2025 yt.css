@@ -1,4 +1,15 @@
-@-moz-document url-prefix("https://www.youtube.com/") {
+/* ==UserStyle==
+@name           YouTube Clean Player & Shorts Controls
+@namespace      https://github.com
+@version        1.0.0
+@description    Crisp classic vector icons, frosted translucent buttons, and clean split alignment for YouTube and YouTube Shorts.
+@author         VinceCode1
+@license        MIT
+@preprocessor   default
+==/UserStyle== */
+
+@-moz-document domain("youtube.com") 
+{
         /* ==========================================================================
            1. LONG-FORM VIDEO WATCH PAGE ICONS & HOLLOW CREATE CAMERA
            ========================================================================== */
@@ -15,6 +26,7 @@
             opacity: 1 !important;
             transform: none !important;
         }
+
 
         ytd-segmented-like-dislike-button-renderer like-button-view-model svg path:not(clipPath *),
         ytd-watch-metadata like-button-view-model svg path:not(clipPath *) {
@@ -80,6 +92,307 @@
             fill: #ffffff !important;
             fill-rule: nonzero !important;
             stroke: none !important;
+        }
+
+
+        /* ==========================================================================
+           2. YOUTUBE SHORTS -> CRISP SHARP ICONS + SNAPPED LEFT/RIGHT SPACING
+           ========================================================================== */
+
+        /* 1. Rectangular Rounded Video Frame (Zero Circle Mask) */
+        html body ytd-shorts #shorts-player,
+        html body ytd-shorts #movie_player,
+        html body ytd-shorts #player-container,
+        html body ytd-shorts #player-container-outer,
+        html body ytd-shorts #player-container-inner,
+        html body ytd-shorts #ytd-player,
+        html body ytd-shorts .html5-video-container,
+        html body ytd-shorts .html5-main-video,
+        html body ytd-shorts video {
+            border-radius: 12px !important;
+            clip-path: none !important;
+            -webkit-clip-path: none !important;
+            mask-image: none !important;
+            -webkit-mask-image: none !important;
+        }
+
+        /* 2. Top Controls Container: Full Width Across Top Edge */
+        html body ytd-shorts ytd-shorts-player-controls,
+        html body ytd-shorts #player-controls,
+        html body ytd-shorts .player-controls {
+            position: absolute !important;
+            top: 10px !important;
+            left: 10px !important;
+            right: 10px !important;
+            width: calc(100% - 20px) !important;
+            max-width: calc(100% - 20px) !important;
+            height: 40px !important;
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            padding: 0px !important;
+            margin: 0px !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            box-sizing: border-box !important;
+            z-index: 60 !important;
+        }
+
+        /* Force Direct Container Divs to Span Full Width So CC + Fullscreen Snap Right */
+        html body ytd-shorts ytd-shorts-player-controls > div {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            width: 100% !important;
+            height: 40px !important;
+            padding: 0px !important;
+            margin: 0px !important;
+            top: 0px !important;
+            bottom: 0px !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+            transform: none !important;
+        }
+
+        /* Respect [hidden] Attributes So YouTube's Hidden Buttons Never Unhide! */
+        html body ytd-shorts ytd-shorts-player-controls [hidden],
+        html body ytd-shorts button[aria-label*="Add to queue" i],
+        html body ytd-shorts button[title*="Add to queue" i],
+        html body ytd-shorts button[aria-label*="queue" i],
+        html body ytd-shorts button[title*="queue" i],
+        html body ytd-shorts ytd-shorts-player-controls .ytp-settings-button {
+            display: none !important;
+        }
+
+        /* Keep Only Visible Inner Button Wrappers Compact & Zero-Gap (Without Unhiding Anything) */
+        html body ytd-shorts ytd-shorts-player-controls div > *:not(button):not([hidden]) {
+            align-items: center !important;
+            height: 40px !important;
+            padding: 0px !important;
+            margin-top: 0px !important;
+            margin-bottom: 0px !important;
+            top: 0px !important;
+            bottom: 0px !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            filter: none !important;
+            box-shadow: none !important;
+            border: none !important;
+            transform: none !important;
+        }
+
+        /* Strip Any Pseudo-Element Ghost Circles on Wrappers */
+        html body ytd-shorts ytd-shorts-player-controls *:not(button)::before,
+        html body ytd-shorts ytd-shorts-player-controls *:not(button)::after {
+            display: none !important;
+            content: none !important;
+        }
+
+        /* 3. Uniform 40px Frosted Translucent Circles (Full Hitbox, Never Shy on Hover) */
+        html body ytd-shorts ytd-shorts-player-controls button:not([hidden]) {
+            position: relative !important;
+            top: 0px !important;
+            bottom: 0px !important;
+            right: 0px !important;
+            left: auto !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 40px !important;
+            height: 40px !important;
+            min-width: 40px !important;
+            min-height: 40px !important;
+            padding: 0px !important;
+            margin: 0px !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            background: rgba(0, 0, 0, 0.25) !important;
+            background-color: rgba(0, 0, 0, 0.25) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+            filter: none !important;
+            border-radius: 50% !important;
+            border: none !important;
+            box-shadow: none !important;
+            transform: none !important;
+            overflow: hidden !important;
+            flex-shrink: 0 !important;
+            pointer-events: auto !important;
+        }
+
+        html body ytd-shorts ytd-shorts-player-controls button:not([hidden]):hover {
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: none !important;
+            background: rgba(0, 0, 0, 0.45) !important;
+            background-color: rgba(0, 0, 0, 0.45) !important;
+        }
+
+        /* Hide YouTube's 2026 Native SVGs Inside Top Buttons */
+        html body ytd-shorts ytd-shorts-player-controls button svg {
+            opacity: 0 !important;
+        }
+
+        /* 4. Inject Working Base64 White SVG Masks via ::before */
+        html body ytd-shorts desktop-shorts-volume-controls button:not([hidden])::before,
+        html body ytd-shorts ytd-shorts-player-controls button:not([hidden])::before,
+        html body ytd-shorts button[aria-label*="Play" i]:not([hidden])::before,
+        html body ytd-shorts button[aria-label*="Pause" i]:not([hidden])::before,
+        html body ytd-shorts button[aria-label*="Mute" i]:not([hidden])::before,
+        html body ytd-shorts button[aria-label*="Unmute" i]:not([hidden])::before,
+        html body ytd-shorts button[aria-label*="Subtitles" i]:not([hidden])::before,
+        html body ytd-shorts button[aria-label*="Captions" i]:not([hidden])::before,
+        html body ytd-shorts button[aria-label*="Full screen" i]:not([hidden])::before,
+        html body ytd-shorts button[aria-label*="Enter full screen" i]:not([hidden])::before,
+        html body ytd-shorts button[aria-label*="Exit full screen" i]:not([hidden])::before {
+            content: "" !important;
+            position: absolute !important;
+            inset: 0 !important;
+            margin: auto !important;
+            width: 28px !important;
+            height: 28px !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            background-color: #ffffff !important;
+            filter: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            -webkit-mask-repeat: no-repeat !important;
+            mask-repeat: no-repeat !important;
+            -webkit-mask-position: center !important;
+            mask-position: center !important;
+            -webkit-mask-size: 28px 28px !important;
+            mask-size: 28px 28px !important;
+            pointer-events: none !important;
+            z-index: 10 !important;
+        }
+
+        /* Play SVG (36x36) */
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Play" i]:not([hidden])::before {
+            -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZD0iTSAxMiwyNiAxOC41LDIyIDE4LjUsMTQgMTIsMTAgeiBNIDE4LjUsMjIgMjUsMTggMjUsMTggMTguNSwxNCB6Ii8+PC9zdmc+") !important;
+            mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZD0iTSAxMiwyNiAxOC41LDIyIDE4LjUsMTQgMTIsMTAgeiBNIDE4LjUsMjIgMjUsMTggMjUsMTggMTguNSwxNCB6Ii8+PC9zdmc+") !important;
+        }
+
+        /* Pause SVG (36x36) */
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Pause" i]:not([hidden])::before {
+            -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZD0iTSAxMiwyNiAxNiwyNiAxNiwxMCAxMiwxMCB6IE0gMjEsMjYgMjUsMjYgMjUsMTAgMjEsMTAgeiIvPjwvc3ZnPg==") !important;
+            mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZD0iTSAxMiwyNiAxNiwyNiAxNiwxMCAxMiwxMCB6IE0gMjEsMjYgMjUsMjYgMjUsMTAgMjEsMTAgeiIvPjwvc3ZnPg==") !important;
+        }
+
+        /* Symmetrical X & Y Volume SVG (24x24 at 24px) */
+        html body ytd-shorts desktop-shorts-volume-controls button[aria-label*="Mute" i]:not([hidden])::before,
+        html body ytd-shorts desktop-shorts-volume-controls button[title*="Mute" i]:not([hidden])::before,
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Mute" i]:not([hidden])::before,
+        html body ytd-shorts ytd-shorts-player-controls button[title*="Mute" i]:not([hidden])::before {
+            width: 24px !important;
+            height: 24px !important;
+            -webkit-mask-size: 24px 24px !important;
+            mask-size: 24px 24px !important;
+            -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTIxIDEyYzAgNC4wOC0zLjA1IDcuNDQtNyA3Ljkzdi0yLjAyYzIuODMtLjQ4IDUtMi45NCA1LTUuOTFzLTIuMTctNS40My01LTUuOTFWNC4wN2MzLjk1LjQ5IDcgMy44NSA3IDcuOTN6TTMgOXY2aDMuNUwxMiAyMC41VjMuNUw2LjUgOUgzem0xMS0xLjM4djIuMDljLjg4LjM5IDEuNSAxLjI3IDEuNSAyLjI5cy0uNjIgMS45LTEuNSAyLjI5djIuMDljMi0uNDYgMy41LTIuMjQgMy41LTQuMzhTMTYgOC4wOCAxNCA3LjYyeiIvPjwvc3ZnPg==") !important;
+            mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTIxIDEyYzAgNC4wOC0zLjA1IDcuNDQtNyA3Ljkzdi0yLjAyYzIuODMtLjQ4IDUtMi45NCA1LTUuOTFzLTIuMTctNS40My01LTUuOTFWNC4wN2MzLjk1LjQ5IDcgMy44NSA3IDcuOTN6TTMgOXY2aDMuNUwxMiAyMC41VjMuNUw2LjUgOUgzem0xMS0xLjM4djIuMDljLjg4LjM5IDEuNSAxLjI3IDEuNSAyLjI5cy0uNjIgMS45LTEuNSAyLjI5djIuMDljMi0uNDYgMy41LTIuMjQgMy41LTQuMzhTMTYgOC4wOCAxNCA3LjYyeiIvPjwvc3ZnPg==") !important;
+        }
+
+        /* Muted SVG With Diagonal Slash (24x24 at 24px) */
+        html body ytd-shorts desktop-shorts-volume-controls button[aria-label*="Unmute" i]:not([hidden])::before,
+        html body ytd-shorts desktop-shorts-volume-controls button[title*="Unmute" i]:not([hidden])::before,
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Unmute" i]:not([hidden])::before,
+        html body ytd-shorts ytd-shorts-player-controls button[title*="Unmute" i]:not([hidden])::before {
+            width: 24px !important;
+            height: 24px !important;
+            -webkit-mask-size: 24px 24px !important;
+            mask-size: 24px 24px !important;
+            -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGRlZnM+PG1hc2sgaWQ9Im0iPjxyZWN0IHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yLjIgMS44IEwyMi4yIDIxLjggTDIwLjggMjMuMiBMMC44IDMuMiBaIiBmaWxsPSIjMDAwIi8+PC9tYXNrPjwvZGVmcz48ZyBtYXNrPSJ1cmwoI20pIj48cGF0aCBkPSJNMjEgMTJjMCA0LjA4LTMuMDUgNy40NC03IDcuOTN2LTIuMDJjMi44My0uNDggNS0yLjk0IDUtNS45MXMtMi4xNy01LjQzLTUtNS45MVY0LjA3YzMuOTUuNDkgNyAzLjg1IDcgNy45M3pNMyA5djZoMy41TDEyIDIwLjVWMi44TDYuNSA5SDN6bTExLTEuMzh2Mi4wOWMuODguMzkgMS41IDEuMjcgMS41IDIuMjlzLS42MiAxLjktMS41IDIuMjl2Mi4wOWMyLS40NiAzLjUtMi4yNCAzLjUtNC4zOFMxNiA4LjA4IDE0IDcuNjJ6Ii8+PC9nPjxwYXRoIGQ9Ik0zLjIgMi44IEwyMS4yIDIwLjggTDE5LjggMjIuMiBMMS44IDQuMiBaIi8+PC9zdmc+") !important;
+            mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGRlZnM+PG1hc2sgaWQ9Im0iPjxyZWN0IHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yLjIgMS44IEwyMi4yIDIxLjggTDIwLjggMjMuMiBMMC44IDMuMiBaIiBmaWxsPSIjMDAwIi8+PC9tYXNrPjwvZGVmcz48ZyBtYXNrPSJ1cmwoI20pIj48cGF0aCBkPSJNMjEgMTJjMCA0LjA4LTMuMDUgNy40NC03IDcuOTN2LTIuMDJjMi44My0uNDggNS0yLjk0IDUtNS45MXMtMi4xNy01LjQzLTUtNS45MVY0LjA3YzMuOTUuNDkgNyAzLjg1IDcgNy45M3pNMyA5djZoMy41TDEyIDIwLjVWMi44TDYuNSA5SDN6bTExLTEuMzh2Mi4wOWMuODguMzkgMS41IDEuMjcgMS41IDIuMjlzLS42MiAxLjktMS41IDIuMjl2Mi4wOWMyLS40NiAzLjUtMi4yNCAzLjUtNC4zOFMxNiA4LjA4IDE0IDcuNjJ6Ii8+PC9nPjxwYXRoIGQ9Ik0zLjIgMi44IEwyMS4yIDIwLjggTDE5LjggMjIuMiBMMS44IDQuMiBaIi8+PC9zdmc+") !important;
+        }
+
+        /* Captions CC SVG (36x36) */
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Subtitles" i]:not([hidden])::before,
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Captions" i]:not([hidden])::before {
+            -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZD0iTTExLDExIEM5Ljg5LDExIDksMTEuOSA5LDEzIEw5LDIzIEM5LDI0LjEgOS44OSwyNSAxMSwyNSBMMjUsMjUgQzI2LjEsMjUgMjcsMjQuMSAyNywyMyBMMjcsMTMgQzI3LDExLjkgMjYuMSwxMSAyNSwxMSBMMTEsMTEgWiBNMTcsMTcgTDE1LjUsMTcgTDE1LjUsMTYuNSBMMTMuNSwxNi41IEwxMy41LDE5LjUgTDE1LjUsMTkuNSBMMTUuNSwxOSBMMTcsMTkgTDE3LDIwIEMxNywyMC41NSAxNi41NSwyMSAxNiwyMSBMMTMsMjEgQzEyLjQ1LDIxIDEyLDIwLjU1IDEyLDIwIEwxMiwxNiBDMTIsMTUuNDUgMTIuNDUsMTUgMTMsMTUgTDE2LDE1IEMxNi41NSwxNSAxNywxNS40NSAxNywxNiBMMTcsMTcgTDE3LDE3IFogTTI0LDE3IEwyMi41LDE3IEwyMi41LDE2LjUgTDIwLjUsMTYuNSBMMjAuNSwxOS41IEwyMi41LDE5LjUgTDIyLjUsMTkgTDI0LDE5IEwyNCwyMCBDMjQsMjAuNTUgMjMuNTUsMjEgMjMsMjEgTDIwLDIxIEMxOS40NSwyMSAxOSwyMC41NSAxOSwyMCBMMTksMTYgQzE5LDE1LjQ1IDE5LDI1IDE5LDE1IEwyMCwxNSBMMjMsMTUgQzIzLjU1LDE1IDI0LDE1LjQ1IDI0LDE2IEwyNCwxNyBMMjQsMTcgWiIvPjwvc3ZnPg==") !important;
+            mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZD0iTTExLDExIEM5Ljg5LDExIDksMTEuOSA5LDEzIEw5LDIzIEM5LDI0LjEgOS44OSwyNSAxMSwyNSBMMjUsMjUgQzI2LjEsMjUgMjcsMjQuMSAyNywyMyBMMjcsMTMgQzI3LDExLjkgMjYuMSwxMSAyNSwxMSBMMTEsMTEgWiBNMTcsMTcgTDE1LjUsMTcgTDE1LjUsMTYuNSBMMTMuNSwxNi41IEwxMy41LDE5LjUgTDE1LjUsMTkuNSBMMTUuNSwxOSBMMTcsMTkgTDE3LDIwIEMxNywyMC41NSAxNi41NSwyMSAxNiwyMSBMMTMsMjEgQzEyLjQ1LDIxIDEyLDIwLjU1IDEyLDIwIEwxMiwxNiBDMTIsMTUuNDUgMTIuNDUsMTUgMTMsMTUgTDE2LDE1IEMxNi41NSwxNSAxNywxNS40NSAxNywxNiBMMTcsMTcgTDE3LDE3IFogTTI0LDE3IEwyMi41LDE3IEwyMi41LDE2LjUgTDIwLjUsMTYuNSBMMjAuNSwxOS41IEwyMi41LDE5LjUgTDIyLjUsMTkgTDI0LDE5IEwyNCwyMCBDMjQsMjAuNTUgMjMuNTUsMjEgMjMsMjEgTDIwLDIxIEMxOS40NSwyMSAxOSwyMC41NSAxOSwyMCBMMTksMTYgQzE5LDE1LjQ1IDE5LDI1IDE5LDE1IEwyMCwxNSBMMjMsMTUgQzIzLjU1LDE1IDI0LDE1LjQ1IDI0LDE2IEwyNCwxNyBMMjQsMTcgWiIvPjwvc3ZnPg==") !important;
+        }
+
+        /* Fullscreen SVG (36x36) */
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Full screen" i]:not([hidden])::before,
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Enter full screen" i]:not([hidden])::before,
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Exit full screen" i]:not([hidden])::before {
+            -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZD0iTSAxMCwxNiBMIDEyLDE2IEwgMTIsMTIgTCAxNiwxMiBMIDE2LDEwIEwgMTAsMTAgTCAxMCwxNiBaIE0gMjAsMTAgTCAyMCwxMiBMIDI0LDEyIEwgMjQsMTYgTCAyNiwxNiBMIDI2LDEwIEwgMjAsMTAgWiBNIDI0LDI0IEwgMjAsMjQgTCAyMCwyNiBMIDI2LDI2IEwgMjYsMjAgTCAyNCwyMCBMIDI0LDI0IFogTSAxMiwyMCBMIDEwLDIwIEwgMTAsMjYgTCAxNiwyNiBMIDE2LDI0IEwgMTIsMjQgTCAxMiwyMCBaIi8+PC9zdmc+") !important;
+            mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZD0iTSAxMCwxNiBMIDEyLDE2IEwgMTIsMTIgTCAxNiwxMiBMIDE2LDEwIEwgMTAsMTAgTCAxMCwxNiBaIE0gMjAsMTAgTCAyMCwxMiBMIDI0LDEyIEwgMjQsMTYgTCAyNiwxNiBMIDI2LDEwIEwgMjAsMTAgWiBNIDI0LDI0IEwgMjAsMjQgTCAyMCwyNiBMIDI2LDI2IEwgMjYsMjAgTCAyNCwyMCBMIDI0LDI0IFogTSAxMiwyMCBMIDEwLDIwIEwgMTAsMjYgTCAxNiwyNiBMIDE2LDI0IEwgMTIsMjQgTCAxMiwyMCBaIi8+PC9zdmc+") !important;
+        }
+
+        /* Red Line Under CC Button When Captions Are Enabled */
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Subtitles" i][aria-pressed="true"]:not([hidden])::after,
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Captions" i][aria-pressed="true"]:not([hidden])::after,
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Subtitles" i][aria-checked="true"]:not([hidden])::after,
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Captions" i][aria-checked="true"]:not([hidden])::after,
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Turn off" i][aria-label*="Subtitles" i]:not([hidden])::after,
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Turn off" i][aria-label*="Captions" i]:not([hidden])::after,
+        html body ytd-shorts [aria-pressed="true"] button[aria-label*="Subtitles" i]:not([hidden])::after,
+        html body ytd-shorts [aria-pressed="true"] button[aria-label*="Captions" i]:not([hidden])::after {
+            content: "" !important;
+            position: absolute !important;
+            bottom: 6px !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            width: 18px !important;
+            height: 2.5px !important;
+            background: #ff0000 !important;
+            background-color: #ff0000 !important;
+            border-radius: 1px !important;
+            pointer-events: none !important;
+            z-index: 12 !important;
+        }
+
+        /* Exact 8px Gap on Both Sides (No Double-Stacked Wrapper Margin) */
+        html body ytd-shorts desktop-shorts-volume-controls,
+        html body ytd-shorts button[aria-label*="Mute" i],
+        html body ytd-shorts button[aria-label*="Unmute" i] {
+            margin-left: 8px !important;
+            margin-right: 0px !important;
+        }
+
+        html body ytd-shorts desktop-shorts-volume-controls button {
+            margin-left: 0px !important;
+        }
+
+        html body ytd-shorts ytd-shorts-player-controls *:has(button[aria-label*="Subtitles" i]),
+        html body ytd-shorts ytd-shorts-player-controls *:has(button[aria-label*="Captions" i]) {
+            margin-left: auto !important;
+            margin-right: 0px !important;
+        }
+
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Subtitles" i],
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Captions" i] {
+            margin-left: auto !important;
+            margin-right: 8px !important;
+        }
+
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Full screen" i],
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Enter full screen" i],
+        html body ytd-shorts ytd-shorts-player-controls button[aria-label*="Exit full screen" i] {
+            margin-left: 0px !important;
+            margin-right: 0px !important;
+        }
+
+        /* 5. Keep Shorts Captions Window Anchored Down at the Bottom */
+        html body ytd-shorts .ytp-caption-window-container,
+        html body ytd-shorts .caption-window,
+        html body ytd-shorts [id^="caption-window"] {
+            top: auto !important;
+            bottom: 96px !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            z-index: 40 !important;
+        }
+
+        /* 6. Hide Native In-Player 3-Dot Button */
+        html body ytd-shorts ytd-reel-player-overlay-renderer #menu-button,
+        html body ytd-shorts ytd-reel-player-overlay-renderer ytd-menu-renderer {
+            display: none !important;
         }
 
         /* ==========================================================================
@@ -5448,9 +5761,4 @@
         .ytp-embed .ytp-right-controls .ytp-fullscreen-button {
           display: inline-flex !important;
         }
-
-}
-
-@-moz-document url-prefix("https://www.youtube.com/") {
-
 }

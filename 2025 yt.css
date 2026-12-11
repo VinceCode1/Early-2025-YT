@@ -10,7 +10,7 @@
 
 @-moz-document domain("youtube.com") 
 {
-        /* ==========================================================================
+/* ==========================================================================
            1. LONG-FORM VIDEO WATCH PAGE ICONS & HOLLOW CREATE CAMERA
            ========================================================================== */
         ytd-segmented-like-dislike-button-renderer like-button-view-model *,
@@ -5760,5 +5760,509 @@
         .ytp-embed .ytp-right-controls .ytp-youtube-button,
         .ytp-embed .ytp-right-controls .ytp-fullscreen-button {
           display: inline-flex !important;
+        }
+
+        /* 1. Hide the Lottie player (used on Personalized) */
+        ytd-subscription-notification-toggle-button-renderer-next .ytSpecButtonShapeNextIcon ytd-lottie-player {
+            display: none !important;
+        }
+
+        /* 2. Draw the 2025 Personalized Bell via clip-path: path() (NO URLs needed!) */
+        ytd-subscription-notification-toggle-button-renderer-next .ytSpecButtonShapeNextIcon yt-icon::after {
+            content: "" !important;
+            display: block !important;
+            width: 24px !important;
+            height: 24px !important;
+            min-width: 24px !important;
+            min-height: 24px !important;
+            flex-shrink: 0 !important;
+            background-color: currentColor !important;
+            clip-path: path("M10 20h4c0 1.1-.9 2-2 2s-2-.9-2-2zm10-2.65V19H4v-1.65l2-1.88v-5.15C6 7.4 7.56 5.1 10 4.34v-.38c0-1.42 1.49-2.5 2.99-1.76.65.32 1.01 1.03 1.01 1.76v.39c2.44.75 4 3.06 4 5.98v5.15l2 1.87zm-1 .42-2-1.88v-5.47c0-2.47-1.19-4.36-3.13-5.1-1.26-.53-2.64-.5-3.84.03C8.15 6.11 7 7.99 7 10.42v5.47l-2 1.88V18h14v-.23z") !important;
+        }
+
+        /* 3. ALL NOTIFICATIONS: 2025 Filled Ringing Bell */
+        ytd-subscription-notification-toggle-button-renderer-next button[aria-label*="all" i] .ytSpecButtonShapeNextIcon svg path {
+            d: path("M21.5 9h-1.6c-.2-2.6-1.5-4.9-3.6-6.4l.9-1.3C19.7 3.1 21.2 5.9 21.5 9zM4.1 9H2.5c.3-3.1 1.8-5.9 4.3-7.7l.9 1.3C5.6 4.1 4.3 6.4 4.1 9zM10 20h4c0 1.1-.9 2-2 2s-2-.9-2-2zm10-2.65V19H4v-1.65l2-1.88v-5.15C6 7.4 7.56 5.1 10 4.34v-.38c0-1.42 1.49-2.5 2.99-1.76.65.32 1.01 1.03 1.01 1.76v.39c2.44.75 4 3.06 4 5.98v5.15l2 1.87z") !important;
+        }
+
+        /* 4. NONE NOTIFICATIONS: 2025 Slashed Bell */
+        ytd-subscription-notification-toggle-button-renderer-next button[aria-label*="no notifications" i] .ytSpecButtonShapeNextIcon svg path,
+        ytd-subscription-notification-toggle-button-renderer-next button[aria-label*="none" i] .ytSpecButtonShapeNextIcon svg path {
+            d: path("M3.85 3.15 3.15 3.85l3.48 3.48C6.22 8.21 6 9.22 6 10.32v5.15l-2 1.88V19h14.29l1.85 1.85.71-.71-17-16.99zM5 18v-.23l2-1.88v-5.47c0-.85.15-1.62.41-2.3L17.29 18H5zm5 2h4c0 1.1-.9 2-2 2s-2-.9-2-2zM9.28 5.75l-.7-.7c.43-.29.9-.54 1.42-.7v-.39c0-1.42 1.49-2.5 2.99-1.76.65.32 1.01 1.03 1.01 1.76v.39c2.44.75 4 3.06 4 5.98v4.14l-1-1v-3.05c0-2.47-1.19-4.36-3.13-5.1-1.26-.53-2.64-.5-3.84.03-.27.11-.51.24-.75.39z") !important;
+        }
+
+        /* 5. Thin 2025 chevron (⌄) */
+        ytd-subscription-notification-toggle-button-renderer-next .ytSpecButtonShapeNextSecondaryIcon svg path {
+            d: path("m18 9.28-6.35 6.35-6.37-6.35.72-.71 5.64 5.65 5.65-5.65z") !important;
+        }
+
+        /* 1. SUBSCRIBED BUTTON (Watch Page AND Channel Header): Hide ALL inner original icons */
+        ytd-subscription-notification-toggle-button-renderer-next .ytSpecButtonShapeNextIcon > *,
+        yt-subscribe-button-view-model .ytSpecButtonShapeNextIcon > *,
+        yt-flexible-actions-view-model button[aria-label*="notifications" i] .ytSpecButtonShapeNextIcon > *,
+        yt-flexible-actions-view-model button[aria-label*="Subscribed" i] .ytSpecButtonShapeNextIcon > * {
+            display: none !important;
+        }
+
+        /* 2. Draw ONE single 24x24 2025 Bell */
+        ytd-subscription-notification-toggle-button-renderer-next .ytSpecButtonShapeNextIcon::after,
+        yt-subscribe-button-view-model .ytSpecButtonShapeNextIcon::after,
+        yt-flexible-actions-view-model button[aria-label*="notifications" i] .ytSpecButtonShapeNextIcon::after,
+        yt-flexible-actions-view-model button[aria-label*="Subscribed" i] .ytSpecButtonShapeNextIcon::after {
+            content: "" !important;
+            display: block !important;
+            width: 24px !important;
+            height: 24px !important;
+            min-width: 24px !important;
+            min-height: 24px !important;
+            flex-shrink: 0 !important;
+            background-color: currentColor !important;
+            /* Default / PERSONALIZED: 2025 Outlined Bell */
+            clip-path: path("M10 20h4c0 1.1-.9 2-2 2s-2-.9-2-2zm10-2.65V19H4v-1.65l2-1.88v-5.15C6 7.4 7.56 5.1 10 4.34v-.38c0-1.42 1.49-2.5 2.99-1.76.65.32 1.01 1.03 1.01 1.76v.39c2.44.75 4 3.06 4 5.98v5.15l2 1.87zm-1 .42-2-1.88v-5.47c0-2.47-1.19-4.36-3.13-5.1-1.26-.53-2.64-.5-3.84.03C8.15 6.11 7 7.99 7 10.42v5.47l-2 1.88V18h14v-.23z") !important;
+        }
+
+        /* ALL NOTIFICATIONS: 2025 Filled Ringing Bell */
+        button[aria-label*="all notifications" i] .ytSpecButtonShapeNextIcon::after,
+        button[aria-label*="all" i] .ytSpecButtonShapeNextIcon::after {
+            clip-path: path("M21.5 9h-1.6c-.2-2.6-1.5-4.9-3.6-6.4l.9-1.3C19.7 3.1 21.2 5.9 21.5 9zM4.1 9H2.5c.3-3.1 1.8-5.9 4.3-7.7l.9-1.3C5.6 4.1 4.3 6.4 4.1 9zM10 20h4c0 1.1-.9 2-2 2s-2-.9-2-2zm10-2.65V19H4v-1.65l2-1.88v-5.15C6 7.4 7.56 5.1 10 4.34v-.38c0-1.42 1.49-2.5 2.99-1.76.65.32 1.01 1.03 1.01 1.76v.39c2.44.75 4 3.06 4 5.98v5.15l2 1.87z") !important;
+        }
+
+        /* NONE NOTIFICATIONS: 2025 Slashed Bell */
+        button[aria-label*="no notifications" i] .ytSpecButtonShapeNextIcon::after,
+        button[aria-label*="none" i] .ytSpecButtonShapeNextIcon::after {
+            clip-path: path("M3.85 3.15 3.15 3.85l3.48 3.48C6.22 8.21 6 9.22 6 10.32v5.15l-2 1.88V19h14.29l1.85 1.85.71-.71-17-16.99zM5 18v-.23l2-1.88v-5.47c0-.85.15-1.62.41-2.3L17.29 18H5zm5 2h4c0 1.1-.9 2-2 2s-2-.9-2-2zM9.28 5.75l-.7-.7c.43-.29.9-.54 1.42-.7v-.39c0-1.42 1.49-2.5 2.99-1.76.65.32 1.01 1.03 1.01 1.76v.39c2.44.75 4 3.06 4 5.98v4.14l-1-1v-3.05c0-2.47-1.19-4.36-3.13-5.1-1.26-.53-2.64-.5-3.84.03-.27.11-.51.24-.75.39z") !important;
+        }
+
+        /* Thin 2025 chevron (⌄) */
+        .ytSpecButtonShapeNextSecondaryIcon svg path {
+            d: path("m18 9.28-6.35 6.35-6.37-6.35.72-.71 5.64 5.65 5.65-5.65z") !important;
+        }
+
+        /* 3. COMMUNITY BUTTON: 3-People 2025 Outlined Community Icon */
+        yt-flexible-actions-view-model a[href*="/community" i] .ytSpecButtonShapeNextIcon > *,
+        yt-flexible-actions-view-model a[href*="/posts" i] .ytSpecButtonShapeNextIcon > *,
+        yt-flexible-actions-view-model button[aria-label*="Community" i] .ytSpecButtonShapeNextIcon > * {
+            display: none !important;
+        }
+
+        yt-flexible-actions-view-model a[href*="/community" i] .ytSpecButtonShapeNextIcon::after,
+        yt-flexible-actions-view-model a[href*="/posts" i] .ytSpecButtonShapeNextIcon::after,
+        yt-flexible-actions-view-model button[aria-label*="Community" i] .ytSpecButtonShapeNextIcon::after {
+            content: "" !important;
+            display: block !important;
+            width: 24px !important;
+            height: 24px !important;
+            min-width: 24px !important;
+            min-height: 24px !important;
+            flex-shrink: 0 !important;
+            background-color: currentColor !important;
+            clip-path: path("M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0-7c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3zm0 8c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4zm7 6H5v-2c0-.64 3.13-3 7-3s7 2.36 7 3v2zM18.5 11.5c1.38 0 2.5-1.12 2.5-2.5S19.88 6.5 18.5 6.5c-.62 0-1.18.23-1.62.6.28.57.45 1.22.45 1.9s-.17 1.33-.45 1.9c.44.37 1 .6 1.62.6zm.5 1.5c-.68 0-1.45.14-2.18.39 1.34.81 2.18 1.9 2.18 3.11v2.5h4v-2.5c0-2.05-2.42-3.5-4-3.5zM5.5 11.5c.62 0 1.18-.23 1.62-.6-.28-.57-.45-1.22-.45-1.9s.17-1.33.45-1.9c-.44-.37-1-.6-1.62-.6C4.12 6.5 3 7.62 3 9s1.12 2.5 2.5 2.5zm-.5 1.5c-1.58 0-4 1.45-4 3.5V19h4v-2.5c0-1.21.84-2.3 2.18-3.11-.73-.25-1.5-.39-2.18-.39z") !important;
+        }
+
+        /* High-specificity override for Channel Page Subscribed button ONLY */
+        html body ytd-app #page-manager .ytSubscribeButtonViewModelContainer .ytSpecButtonShapeNextIcon::before,
+        html body ytd-app #page-manager .ytSubscribeButtonViewModelContainer .ytSpecButtonShapeNextIcon::after,
+        html body ytd-app #page-manager .ytSubscribeButtonViewModelContainer .ytSpecButtonShapeNextIcon *::before,
+        html body ytd-app #page-manager .ytSubscribeButtonViewModelContainer .ytSpecButtonShapeNextIcon *::after {
+            content: none !important;
+            display: none !important;
+        }
+
+        html body ytd-app #page-manager .ytSubscribeButtonViewModelContainer .ytSpecButtonShapeNextIcon > * {
+            display: inline-flex !important;
+        }
+
+        /* PERSONALIZED (2025 Outlined Bell) */
+        html body ytd-app #page-manager .ytSubscribeButtonViewModelContainer button[aria-label*="personalized" i] .ytSpecButtonShapeNextIcon svg path {
+            d: path("M10 20h4c0 1.1-.9 2-2 2s-2-.9-2-2zm10-2.65V19H4v-1.65l2-1.88v-5.15C6 7.4 7.56 5.1 10 4.34v-.38c0-1.42 1.49-2.5 2.99-1.76.65.32 1.01 1.03 1.01 1.76v.39c2.44.75 4 3.06 4 5.98v5.15l2 1.87zm-1 .42-2-1.88v-5.47c0-2.47-1.19-4.36-3.13-5.1-1.26-.53-2.64-.5-3.84.03C8.15 6.11 7 7.99 7 10.42v5.47l-2 1.88V18h14v-.23z") !important;
+        }
+
+        /* ALL NOTIFICATIONS (2025 Filled Ringing Bell) */
+        html body ytd-app #page-manager .ytSubscribeButtonViewModelContainer button[aria-label*="all notifications" i] .ytSpecButtonShapeNextIcon svg path {
+            d: path("M21.5 9h-1.6c-.2-2.6-1.5-4.9-3.6-6.4l.9-1.3C19.7 3.1 21.2 5.9 21.5 9zM4.1 9H2.5c.3-3.1 1.8-5.9 4.3-7.7l.9-1.3C5.6 4.1 4.3 6.4 4.1 9zM10 20h4c0 1.1-.9 2-2 2s-2-.9-2-2zm10-2.65V19H4v-1.65l2-1.88v-5.15C6 7.4 7.56 5.1 10 4.34v-.38c0-1.42 1.49-2.5 2.99-1.76.65.32 1.01 1.03 1.01 1.76v.39c2.44.75 4 3.06 4 5.98v5.15l2 1.87z") !important;
+        }
+
+        /* NONE NOTIFICATIONS (2025 Slashed Bell) */
+        html body ytd-app #page-manager .ytSubscribeButtonViewModelContainer button[aria-label*="no notifications" i] .ytSpecButtonShapeNextIcon svg path,
+        html body ytd-app #page-manager .ytSubscribeButtonViewModelContainer button[aria-label*="none" i] .ytSpecButtonShapeNextIcon svg path {
+            d: path("M3.85 3.15 3.15 3.85l3.48 3.48C6.22 8.21 6 9.22 6 10.32v5.15l-2 1.88V19h14.29l1.85 1.85.71-.71-17-16.99zM5 18v-.23l2-1.88v-5.47c0-.85.15-1.62.41-2.3L17.29 18H5zm5 2h4c0 1.1-.9 2-2 2s-2-.9-2-2zM9.28 5.75l-.7-.7c.43-.29.9-.54 1.42-.7v-.39c0-1.42 1.49-2.5 2.99-1.76.65.32 1.01 1.03 1.01 1.76v.39c2.44.75 4 3.06 4 5.98v4.14l-1-1v-3.05c0-2.47-1.19-4.36-3.13-5.1-1.26-.53-2.64-.5-3.84.03-.27.11-.51.24-.75.39z") !important;
+        }
+
+        /* Complete Channel Page Personalized Bell Block */
+
+        /* 1. Hide the original Lottie / SVG icon inside Personalized */
+        html body ytd-app #page-manager .ytSubscribeButtonViewModelContainer button[aria-label*="personalized" i] .ytSpecButtonShapeNextIcon > * {
+            display: none !important;
+        }
+
+        /* 2. Center the icon container & strip any container hairline/border */
+        html body ytd-app #page-manager .ytSubscribeButtonViewModelContainer button[aria-label*="personalized" i] .ytSpecButtonShapeNextIcon {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            border: none !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+
+        /* 3. Clean integer-snapped 2025 Personalized Bell */
+        html body ytd-app #page-manager .ytSubscribeButtonViewModelContainer button[aria-label*="personalized" i] .ytSpecButtonShapeNextIcon::after {
+            content: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNMTAgMjBoNGMwIDEuMS0uOSAyLTIgMnMtMi0uOS0yLTJ6bTEwLTIuNjVWMTlINHYtMS42NWwyLTEuODh2LTUuMTVDNiA3LjQgNy41NiA1LjEgMTAgNC4zNHYtLjM4YzAtMS40MiAxLjQ5LTIuNSAyLjk5LTEuNzYuNjUuMzIgMS4wMSAxLjAzIDEuMDEgMS43NnYuMzljMi40NC43NSA0IDMuMDYgNCA1Ljk4djUuMTVsMiAxLjg3ek01IDE4aDE0bC0yLTEuODh2LTUuN2MwLTIuNDctMS4xOS00LjM2LTMuMTMtNS4xLTEuMjYtLjUzLTIuNjQtLjUtMy44NC4wM0M4LjE1IDYuMTEgNyA3Ljk5IDcgMTAuNDJ2NS43TDUgMTh6Ii8+PC9zdmc+") !important;
+            display: block !important;
+            width: 24px !important;
+            height: 24px !important;
+            min-width: 24px !important;
+            min-height: 24px !important;
+            flex-shrink: 0 !important;
+            position: relative !important;
+            top: 0px !important;
+            transform: none !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            -webkit-mask: none !important;
+            mask: none !important;
+            clip-path: none !important;
+            filter: none !important;
+        }
+
+        /* 4. Light Mode fallback only */
+        html:not([dark]) body ytd-app #page-manager .ytSubscribeButtonViewModelContainer button[aria-label*="personalized" i] .ytSpecButtonShapeNextIcon::after {
+            filter: invert(1) !important;
+        }
+
+        /* Shorts Sidebar Buttons: Zero-Frame Instant Snap (#272727 -> #3F3F3F) */
+        html body ytd-app ytd-shorts #actions button,
+        html body ytd-app ytd-shorts #button-bar button,
+        html body ytd-app ytd-reel-video-renderer #actions button,
+        html body ytd-app ytd-reel-video-renderer #button-bar button,
+        html body ytd-app ytd-shorts reel-action-bar-view-model button,
+        html body ytd-app ytd-shorts .ytSpecButtonShapeNextHost,
+        html body ytd-app ytd-shorts .yt-spec-button-shape-next {
+            background: #272727 !important;
+            background-color: #272727 !important;
+            transition: none !important;
+            transition-duration: 0s !important;
+            animation: none !important;
+        }
+
+        /* Instant 0-frame #3F3F3F snap on hover (and when hovering the parent wrapper) */
+        html body ytd-app ytd-shorts #actions yt-button-shape:hover button,
+        html body ytd-app ytd-shorts #button-bar yt-button-shape:hover button,
+        html body ytd-app ytd-shorts #actions button:hover,
+        html body ytd-app ytd-shorts #button-bar button:hover,
+        html body ytd-app ytd-reel-video-renderer #actions button:hover,
+        html body ytd-app ytd-reel-video-renderer #button-bar button:hover,
+        html body ytd-app ytd-shorts reel-action-bar-view-model button:hover,
+        html body ytd-app ytd-shorts .ytSpecButtonShapeNextHost:hover,
+        html body ytd-app ytd-shorts .yt-spec-button-shape-next:hover {
+            background: #3F3F3F !important;
+            background-color: #3F3F3F !important;
+            opacity: 1 !important;
+            transition: none !important;
+            transition-duration: 0s !important;
+            animation: none !important;
+        }
+
+        /* Remove all transition delays on Shorts overlays/tooltips too */
+        html body ytd-app ytd-shorts #actions *,
+        html body ytd-app ytd-shorts #button-bar *,
+        html body ytd-app ytd-reel-video-renderer #actions *,
+        html body ytd-app ytd-reel-video-renderer #button-bar * {
+            transition: none !important;
+            transition-duration: 0s !important;
+        }
+
+        /* Shorts Sidebar Buttons: Keep smooth scroll/ambient transitions, instant 0s snap on hover */
+        html body ytd-app ytd-shorts #actions button,
+        html body ytd-app ytd-shorts #button-bar button,
+        html body ytd-app ytd-reel-video-renderer #actions button,
+        html body ytd-app ytd-reel-video-renderer #button-bar button,
+        html body ytd-app ytd-shorts reel-action-bar-view-model button,
+        html body ytd-app ytd-shorts .ytSpecButtonShapeNextHost,
+        html body ytd-app ytd-shorts .yt-spec-button-shape-next {
+            background: rgba(255, 255, 255, 0.1) !important;
+            background-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        /* Instant 0s hover snap (overrides transition ONLY while hovering) */
+        html body ytd-app ytd-shorts #actions yt-button-shape:hover button,
+        html body ytd-app ytd-shorts #button-bar yt-button-shape:hover button,
+        html body ytd-app ytd-shorts #actions button:hover,
+        html body ytd-app ytd-shorts #button-bar button:hover,
+        html body ytd-app ytd-reel-video-renderer #actions button:hover,
+        html body ytd-app ytd-reel-video-renderer #button-bar button:hover,
+        html body ytd-app ytd-shorts reel-action-bar-view-model button:hover,
+        html body ytd-app ytd-shorts .ytSpecButtonShapeNextHost:hover,
+        html body ytd-app ytd-shorts .yt-spec-button-shape-next:hover {
+            background: rgba(255, 255, 255, 0.2) !important;
+            background-color: rgba(255, 255, 255, 0.2) !important;
+            opacity: 1 !important;
+            transition: none !important;
+            transition-duration: 0s !important;
+        }
+
+        /* Shorts Sidebar Action Buttons ONLY (Excludes Sponsored CTA & Audio Thumbnail) */
+        html body ytd-app ytd-shorts #actions button,
+        html body ytd-app ytd-shorts #button-bar button,
+        html body ytd-app ytd-reel-video-renderer #actions button,
+        html body ytd-app ytd-reel-video-renderer #button-bar button,
+        html body ytd-app ytd-shorts reel-action-bar-view-model button {
+            background: rgba(255, 255, 255, 0.1) !important;
+            background-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        /* Instant 0s hover snap on Shorts sidebar buttons ONLY */
+        html body ytd-app ytd-shorts #actions yt-button-shape:hover button,
+        html body ytd-app ytd-shorts #button-bar yt-button-shape:hover button,
+        html body ytd-app ytd-shorts #actions button:hover,
+        html body ytd-app ytd-shorts #button-bar button:hover,
+        html body ytd-app ytd-reel-video-renderer #actions button:hover,
+        html body ytd-app ytd-reel-video-renderer #button-bar button:hover,
+        html body ytd-app ytd-shorts reel-action-bar-view-model button:hover {
+            background: rgba(255, 255, 255, 0.2) !important;
+            background-color: rgba(255, 255, 255, 0.2) !important;
+            opacity: 1 !important;
+            transition: none !important;
+            transition-duration: 0s !important;
+        }
+
+        /* Resize ONLY the Comment icon (not the outer bubble) when there's no Dislike button */
+        html body ytd-app ytd-shorts :is(ytw-reel-action-bar-view-model, reel-action-bar-view-model, #actions):not(:has(button[aria-label*="dislike" i])) button[aria-label*="comment" i] .ytIconWrapperHost,
+        html body ytd-app ytd-shorts :is(ytw-reel-action-bar-view-model, reel-action-bar-view-model, #actions):not(:has(button[aria-label*="dislike" i])) button[aria-label*="comment" i] yt-icon,
+        html body ytd-app ytd-shorts :is(ytw-reel-action-bar-view-model, reel-action-bar-view-model, #actions):not(:has(button[aria-label*="dislike" i])) button[aria-label*="comment" i] svg {
+            width: 28px !important;
+            height: 28px !important;
+            min-width: 28px !important;
+            min-height: 28px !important;
+        }
+
+        /* 1. Frosted dark glass Sponsored card centered ON the bottom of the 9:16 video player */
+        html body ytd-app ytd-shorts .ytwReelsPlayerOverlayLayoutViewModelHostMetadataContainer:has(reels-ad-card-buttoned-view-model, reels-ad-metadata-view-model, ad-badge-view-model) {
+            position: absolute !important;
+            left: 50% !important;
+            right: auto !important;
+            bottom: 16px !important;
+            width: calc(var(--ytd-reel-video-height, 82vh) * 0.5625 - 24px) !important;
+            max-width: 440px !important;
+            min-width: 280px !important;
+            transform: translateX(-50%) !important;
+            margin: 0 !important;
+            z-index: 15 !important;
+            background: rgba(15, 15, 15, 0.85) !important;
+            background-color: rgba(15, 15, 15, 0.85) !important;
+            -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+            backdrop-filter: blur(16px) saturate(140%) !important;
+            border-radius: 12px !important;
+            padding: 12px !important;
+            box-sizing: border-box !important;
+        }
+
+        /* Remove duplicate inner card backgrounds */
+        html body ytd-app ytd-shorts .ytwReelsPlayerOverlayLayoutViewModelHostMetadataContainer:has(reels-ad-card-buttoned-view-model, reels-ad-metadata-view-model, ad-badge-view-model) reels-ad-card-buttoned-view-model,
+        html body ytd-app ytd-shorts .ytwReelsPlayerOverlayLayoutViewModelHostMetadataContainer:has(reels-ad-card-buttoned-view-model, reels-ad-metadata-view-model, ad-badge-view-model) reels-ad-metadata-view-model {
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+
+        /* 2. Bright white "Visit site" / "Start now" CTA button */
+        html body ytd-app ytd-shorts ad-button-view-model.ytwAdButtonViewModelHost a.ytSpecButtonShapeNextHost,
+        html body ytd-app ytd-shorts .ytwAdButtonViewModelHost a,
+        html body ytd-app ytd-shorts .ytwReelsPlayerOverlayLayoutViewModelHostMetadataContainer a[aria-label] {
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            color: #0f0f0f !important;
+        }
+
+        html body ytd-app ytd-shorts ad-button-view-model.ytwAdButtonViewModelHost a:hover,
+        html body ytd-app ytd-shorts .ytwAdButtonViewModelHost a:hover,
+        html body ytd-app ytd-shorts .ytwReelsPlayerOverlayLayoutViewModelHostMetadataContainer a[aria-label]:hover {
+            background: #e5e5e5 !important;
+            background-color: #e5e5e5 !important;
+            color: #0f0f0f !important;
+        }
+
+        /* 3. Lock Shorts action buttons to the RIGHT side of the player (including on Ads) */
+        html body ytd-app ytd-shorts [class*="ActionBarContainer"],
+        html body ytd-app ytd-shorts ytw-reel-action-bar-view-model {
+            position: fixed !important;
+            left: auto !important;
+            right: calc(50% - (var(--ytd-reel-video-height, 82vh) * 0.28125) - 185px) !important;
+            bottom: 24px !important;
+            z-index: 20 !important;
+        }
+
+        /* Line up the 5 Shorts buttons dead-center with the top-right JS ⋮ button */
+        html body ytd-app ytd-shorts .ytwReelsPlayerOverlayLayoutViewModelHost:has(ad-badge-view-model) .ytwReelsPlayerOverlayLayoutViewModelHostActionBar,
+        html body ytd-app ytd-shorts reels-player-overlay-layout-view-model:has(ad-badge-view-model) .ytwReelsPlayerOverlayLayoutViewModelHostActionBar {
+            position: absolute !important;
+            left: auto !important;
+            right: calc(50% - (var(--ytd-reel-video-height, 82vh) * 0.28125) - 86px) !important;
+            bottom: 16px !important;
+            margin: 0 !important;
+            z-index: 20 !important;
+        }
+
+        /* Drop the 5-button Shorts stack to bottom: -24px */
+        html body ytd-app ytd-shorts .ytwReelsPlayerOverlayLayoutViewModelHost:has(ad-badge-view-model) .ytwReelsPlayerOverlayLayoutViewModelHostActionBar,
+        html body ytd-app ytd-shorts reels-player-overlay-layout-view-model:has(ad-badge-view-model) .ytwReelsPlayerOverlayLayoutViewModelHostActionBar {
+            position: absolute !important;
+            left: auto !important;
+            right: calc(50% - (var(--ytd-reel-video-height, 82vh) * 0.28125) - 86px) !important;
+            bottom: -24px !important;
+            margin: 0 !important;
+            z-index: 20 !important;
+        }
+
+        /* Hide the Captions (CC) button on the Shorts player ONLY (leaves regular watch page CC untouched) */
+        html body ytd-app ytd-shorts button[aria-label*="Subtitles" i],
+        html body ytd-app ytd-shorts button[aria-label*="Captions" i],
+        html body ytd-app ytd-shorts button[aria-label*="closed captions" i],
+        html body ytd-app ytd-shorts .ytp-subtitles-button,
+        html body ytd-app ytd-shorts [class*="CaptionButton"],
+        html body ytd-app ytd-shorts [class*="SubtitlesButton"] {
+            display: none !important;
+        }
+
+        /* Shorts ONLY: Replace stretched YouTube Sans with unbolded regular Roboto */
+        html body ytd-app ytd-shorts,
+        html body ytd-app ytd-shorts * {
+            --yt-sans-font-family: "Roboto", Arial, sans-serif !important;
+            font-family: "Roboto", Arial, sans-serif !important;
+            font-stretch: normal !important;
+            font-variation-settings: normal !important;
+        }
+
+        /* Unbold titles, channel names, and descriptions on Shorts ONLY */
+        html body ytd-app ytd-shorts h1,
+        html body ytd-app ytd-shorts h2,
+        html body ytd-app ytd-shorts h3,
+        html body ytd-app ytd-shorts #title,
+        html body ytd-app ytd-shorts #video-title,
+        html body ytd-app ytd-shorts #channel-name,
+        html body ytd-app ytd-shorts .yt-core-attributed-string,
+        html body ytd-app ytd-shorts .ytAttributedStringHost,
+        html body ytd-app ytd-shorts yt-formatted-string {
+            font-family: "Roboto", Arial, sans-serif !important;
+            font-weight: 400 !important;
+            font-stretch: normal !important;
+            font-variation-settings: normal !important;
+            letter-spacing: normal !important;
+        }
+
+        /* Full Watch Pages ONLY: Switch stretched video title to classic bolded Roboto (2025 style) */
+        html body ytd-app ytd-watch-flexy ytd-watch-metadata #title,
+        html body ytd-app ytd-watch-flexy ytd-watch-metadata #title h1,
+        html body ytd-app ytd-watch-flexy ytd-watch-metadata #title yt-formatted-string,
+        html body ytd-app ytd-watch-flexy ytd-watch-metadata #title .yt-core-attributed-string {
+            --yt-sans-font-family: "Roboto", Arial, sans-serif !important;
+            font-family: "Roboto", Arial, sans-serif !important;
+            font-weight: 700 !important;
+            font-stretch: normal !important;
+            font-variation-settings: normal !important;
+            letter-spacing: normal !important;
+        }
+
+        /* Shorts ONLY: Match the title font size (14px) and weight (400) to the sound text below it */
+        html body ytd-app ytd-shorts h2,
+        html body ytd-app ytd-shorts .ytShortsVideoTitleViewModelShortsVideoTitle,
+        html body ytd-app ytd-shorts [class*="ShortsVideoTitle"],
+        html body ytd-app ytd-shorts reel-player-header-renderer h2,
+        html body ytd-app ytd-shorts reel-player-header-renderer .title,
+        html body ytd-app ytd-shorts #metapanel h2,
+        html body ytd-app ytd-shorts #metapanel h2 span,
+        html body ytd-app ytd-shorts #metapanel h2 a {
+            font-family: "Roboto", Arial, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 20px !important;
+            font-weight: 400 !important;
+        }
+
+        /* Shorts ONLY: Pull the title down closer to the sound pill & tighten vertical padding */
+        html body ytd-app ytd-shorts .ytwReelsPlayerOverlayLayoutViewModelHostMetadataContainer:not(:has(ad-badge-view-model)),
+        html body ytd-app ytd-shorts [class*="MetadataContainer"]:not(:has(ad-badge-view-model)) {
+            padding-bottom: 6px !important;
+            margin-bottom: 0px !important;
+        }
+
+        /* Tighter 2025 Shorts bottom metadata spacing — targets each row tag directly */
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model,
+        html body ytd-app ytd-shorts .ytReelMetapanelViewModelHost {
+            padding-bottom: 10px !important;
+            padding-left: 16px !important;
+            gap: 0px !important;
+        }
+
+        /* Strip YouTube's built-in vertical padding on the Channel Bar, Video Title, and Sound Bar */
+        html body ytd-app ytd-shorts yt-reel-channel-bar-view-model,
+        html body ytd-app ytd-shorts .ytReelChannelBarViewModelHost,
+        html body ytd-app ytd-shorts yt-shorts-video-title-view-model,
+        html body ytd-app ytd-shorts .ytShortsVideoTitleViewModelHost,
+        html body ytd-app ytd-shorts reel-sound-metadata-view-model,
+        html body ytd-app ytd-shorts pivot-button-view-model {
+            padding-top: 0px !important;
+            padding-bottom: 0px !important;
+            margin-top: 0px !important;
+            margin-bottom: 0px !important;
+        }
+
+        /* Add a clean, tight 4px gap between the rows */
+        html body ytd-app ytd-shorts yt-shorts-video-title-view-model,
+        html body ytd-app ytd-shorts .ytShortsVideoTitleViewModelHost,
+        html body ytd-app ytd-shorts reel-sound-metadata-view-model,
+        html body ytd-app ytd-shorts pivot-button-view-model {
+            margin-top: 4px !important;
+        }
+
+        /* Move regular Shorts metadata stack down cleanly on Y-axis (never touches X-axis or Sponsored ads) */
+        html body ytd-app ytd-shorts .ytwReelsPlayerOverlayLayoutViewModelHostMetadataContainer:has(yt-reel-metapanel-view-model) {
+            padding-bottom: 4px !important;
+            margin-bottom: 0px !important;
+        }
+
+        /* Strip extra padding/margin inside metapanel & row items */
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model.ytReelMetapanelViewModelHost {
+            display: flex !important;
+            flex-direction: column !important;
+            padding-bottom: 0px !important;
+            padding-left: 16px !important;
+            margin-bottom: 0px !important;
+        }
+
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model .ytReelMetapanelViewModelMetapanelItem {
+            padding-top: 0px !important;
+            padding-bottom: 0px !important;
+            margin-top: 0px !important;
+            margin-bottom: 0px !important;
+        }
+
+        /* Clean 4px gap between visible rows */
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model .ytReelMetapanelViewModelMetapanelItem:not(:has(.ytShortsSuggestedActionViewModelDynamicHostHidden)) + .ytReelMetapanelViewModelMetapanelItem {
+            margin-top: 4px !important;
+        }
+
+        /* Unbolded regular 14px Roboto across Title, Hashtags, and Template/Sound pills */
+        html body ytd-app ytd-shorts h1.ytShortsVideoTitleViewModelShortsVideoTitle,
+        html body ytd-app ytd-shorts h1.ytShortsVideoTitleViewModelShortsVideoTitle span,
+        html body ytd-app ytd-shorts h1.ytShortsVideoTitleViewModelShortsVideoTitle a,
+        html body ytd-app ytd-shorts yt-reel-carousel-view-model.ytReelCarouselViewModelHost .ytAttributedStringHost,
+        html body ytd-app ytd-shorts yt-reel-carousel-view-model.ytReelCarouselViewModelHost .ytAttributedStringHost span {
+            font-family: "Roboto", Arial, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 18px !important;
+            font-weight: 400 !important;
+        }
+
+        /* Drop ONLY the Template + Sound row down 6px closer to the bottom edge */
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model .ytReelMetapanelViewModelMetapanelItem:has(yt-reel-carousel-view-model) {
+            margin-top: 10px !important;
+            margin-bottom: -6px !important;
+        }
+
+        /* Keep the "Join" button bright white with dark text (so it doesn't turn dark gray like "Join" in your screenshot) */
+        html body ytd-app ytd-shorts .ytReelChannelBarViewModelReelSponsorButton button {
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            color: #0f0f0f !important;
         }
 }

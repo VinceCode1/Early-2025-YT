@@ -15,4 +15,8 @@ A complete setup to restore the **Early 2025 desktop YouTube interface**, includ
 
 ## Preview
 
-<!-- Add the repository-hosted preview paths below. -->
+![Shorts preview](image.png)
+
+![Player preview](image-1.png)
+
+![Controls preview](image-2.png)

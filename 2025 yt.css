@@ -8,8 +8,7 @@
 @preprocessor   default
 ==/UserStyle== */
 
-@-moz-document domain("youtube.com") 
-{
+@-moz-document domain("youtube.com") {
 /* ==========================================================================
            1. LONG-FORM VIDEO WATCH PAGE ICONS & HOLLOW CREATE CAMERA
            ========================================================================== */
@@ -6264,5 +6263,135 @@
             background: #ffffff !important;
             background-color: #ffffff !important;
             color: #0f0f0f !important;
+        }
+
+                   /* Shorts Carousel Pills: Early 2025 centered 16px icons + exact 2025 music note + dark drop shadow */
+        html body ytd-app ytd-shorts yt-reel-carousel-view-model .ytIconWrapperHost {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 16px !important;
+            height: 16px !important;
+            transform: translateY(-2px) !important;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65)) !important;
+        }
+
+        /* 1. Play / Template icon (<a> button): solid crisp triangle */
+        html body ytd-app ytd-shorts yt-reel-carousel-view-model a .ytIconWrapperHost svg path {
+            d: path("M6 4l12 8-12 8V4z") !important;
+        }
+
+        /* 2. Sound / Music Note icon (<button>): exact 2025 YouTube solid music note */
+        html body ytd-app ytd-shorts yt-reel-carousel-view-model button .ytIconWrapperHost svg path {
+            d: path("M12 4v9.38c-.73-.84-1.8-1.38-3-1.38-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V8h6V4h-7z") !important;
+        }
+
+        /* 3. AI Disclosure pill (<button>): restore the 2025 outlined (i) info circle icon (scaled for 12x12 viewBox) */
+        html body ytd-app ytd-shorts yt-reel-carousel-view-model button[aria-label*="AI" i] .ytIconWrapperHost svg path,
+        html body ytd-app ytd-shorts yt-reel-carousel-view-model button[aria-label*="altered" i] .ytIconWrapperHost svg path,
+        html body ytd-app ytd-shorts yt-reel-carousel-view-model button[aria-label*="synthetic" i] .ytIconWrapperHost svg path {
+            d: path("M6 0.8C3.13 0.8 0.8 3.13 0.8 6s2.33 5.2 5.2 5.2 5.2-2.33 5.2-5.2S8.87 0.8 6 0.8zm0 9.8C3.46 10.6 1.4 8.54 1.4 6S3.46 1.4 6 1.4s4.6 2.06 4.6 4.6-2.06 4.6-4.6 4.6zm-.55-5.3h1.1v3.3h-1.1V5.3zm0-1.9h1.1v1.05h-1.1V3.4z") !important;
+            fill: #ffffff !important;
+        }
+
+        /* 1. Hide Effect pills (uses https://youtube.com thumbnail) */
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model .ytReelMetapanelViewModelMetapanelItem:has(yt-shorts-suggested-action-view-model img[src*="effects.usercontent"]) {
+            display: none !important;
+        }
+
+        /* 2. Hide Search Suggestion pills (uses an <svg> magnifying-glass icon instead of an avatar image) */
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model .ytReelMetapanelViewModelMetapanelItem:has(yt-shorts-suggested-action-view-model svg):not(:has(yt-avatar-shape, yt-decorated-avatar-view-model, img[src*="yt3."])) {
+            display: none !important;
+        }
+
+        /* Shorts Suggested Actions: Hide EVERYTHING except the Preview Comment pill */
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model .ytReelMetapanelViewModelMetapanelItem:has(yt-shorts-suggested-action-view-model):not(:has(yt-avatar-shape, yt-decorated-avatar-view-model, img[src*="yt3."])) {
+            display: none !important;
+        }
+
+        /* Style ONLY the Preview Comment pill with a frosted dark glass capsule */
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model yt-shorts-suggested-action-view-model:has(yt-avatar-shape, yt-decorated-avatar-view-model, img[src*="yt3."]) .ytShortsSuggestedActionViewModelDynamicHostContainer,
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model yt-shorts-suggested-action-view-model:has(yt-avatar-shape, yt-decorated-avatar-view-model, img[src*="yt3."]) button {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            height: 32px !important;
+            min-height: 32px !important;
+            padding: 4px 12px 4px 6px !important;
+            border-radius: 9999px !important;
+            background: rgba(15, 15, 15, 0.55) !important;
+            background-color: rgba(15, 15, 15, 0.55) !important;
+            -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+            backdrop-filter: blur(12px) saturate(140%) !important;
+            box-sizing: border-box !important;
+        }
+
+        /* Lock the Commenter Avatar and all inner wrappers to a crisp 24x24px circle */
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model yt-shorts-suggested-action-view-model:has(yt-avatar-shape, yt-decorated-avatar-view-model, img[src*="yt3."]) .ytShortsSuggestedActionViewModelDynamicHostCollapsedLeadingSection,
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model yt-shorts-suggested-action-view-model:has(yt-avatar-shape, yt-decorated-avatar-view-model, img[src*="yt3."]) yt-decorated-avatar-view-model,
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model yt-shorts-suggested-action-view-model:has(yt-avatar-shape, yt-decorated-avatar-view-model, img[src*="yt3."]) yt-avatar-shape,
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model yt-shorts-suggested-action-view-model:has(yt-avatar-shape, yt-decorated-avatar-view-model, img[src*="yt3."]) .ytSpecAvatarShapeHost,
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model yt-shorts-suggested-action-view-model:has(yt-avatar-shape, yt-decorated-avatar-view-model, img[src*="yt3."]) .ytSpecAvatarShapeHost > div,
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model yt-shorts-suggested-action-view-model:has(yt-avatar-shape, yt-decorated-avatar-view-model, img[src*="yt3."]) .ytSpecAvatarShapeHost > div > div,
+        html body ytd-app ytd-shorts yt-reel-metapanel-view-model yt-shorts-suggested-action-view-model:has(yt-avatar-shape, yt-decorated-avatar-view-model, img[src*="yt3."]) img {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex: 0 0 24px !important;
+            width: 24px !important;
+            height: 24px !important;
+            min-width: 24px !important;
+            min-height: 24px !important;
+            max-width: 24px !important;
+            max-height: 24px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border-radius: 50% !important;
+            aspect-ratio: 1 / 1 !important;
+            object-fit: cover !important;
+            overflow: hidden !important;
+        }
+
+        /* Shorts Comments Panel (Dark Mode ONLY): Match exact #0F0F0F dark background swatch */
+        html[dark] body ytd-app ytd-shorts ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"],
+        html[dark] body ytd-app ytd-shorts ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] #header,
+        html[dark] body ytd-app ytd-shorts ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] #content,
+        html[dark] body ytd-app ytd-shorts ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] ytd-engagement-panel-title-header-renderer,
+        html[dark] body ytd-app ytd-shorts ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] ytd-comments,
+        html[dark] body ytd-app ytd-shorts ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] ytd-comments-header-renderer,
+        html[dark] body ytd-app ytd-shorts ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] ytd-item-section-renderer {
+            background: #0F0F0F !important;
+            background-color: #0F0F0F !important;
+            --yt-spec-base-background: #0F0F0F !important;
+            --yt-spec-raised-background: #0F0F0F !important;
+            --yt-spec-menu-background: #0F0F0F !important;
+        }
+
+        /* Shorts Action Bar: Hide the newer "Save" bookmark button (restores 2025 Like/Dislike/Comment/Share/Remix stack) */
+        html body ytd-app ytd-shorts reel-action-bar-view-model button-view-model:has(button[aria-label*="Save" i]),
+        html body ytd-app ytd-shorts reel-action-bar-view-model toggle-button-view-model:has(button[aria-label*="Save" i]),
+        html body ytd-app ytd-shorts .ytwReelActionBarViewModelHostDesktopActionButton:has(button[aria-label*="Save" i]) {
+            display: none !important;
+        }
+
+        /* Shorts: 100% solid #ffffff background & #000000 text on the "Join" button (exact outerHTML classes) */
+        html body ytd-app ytd-shorts .ytReelChannelBarViewModelReelSponsorButton button-view-model.ytSpecButtonViewModelHost button.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextCallToAction.ytSpecButtonShapeNextEnableBackdropFilterExperiment,
+        html body ytd-app ytd-shorts .ytReelChannelBarViewModelReelSponsorButton button[aria-label="Join this channel"] {
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            background-image: none !important;
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+            box-shadow: none !important;
+            color: #000000 !important;
+            opacity: 1 !important;
+        }
+
+        /* Keep the inner "Join" text pure #000000 and above any touch-feedback layer */
+        html body ytd-app ytd-shorts .ytReelChannelBarViewModelReelSponsorButton .ytSpecButtonShapeNextButtonTextContent.ytSpecButtonShapeNextElevatedContent {
+            color: #000000 !important;
+            opacity: 1 !important;
+            position: relative !important;
+            z-index: 2 !important;
         }
 }

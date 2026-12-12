@@ -23,3 +23,8 @@ A complete setup to restore the \*\*Early 2025 desktop YouTube interface\*\*, in
 
 
 \---
+
+\## Preview
+(C:\Users\MSI\OneDrive\Pictures\Screenshots\Screenshot 2026-12-11 170609.png)
+(C:\Users\MSI\OneDrive\Pictures\Screenshots\Screenshot 2026-12-11 170651.png)
+(C:\Users\MSI\OneDrive\Pictures\Screenshots\Screenshot 2026-12-11 170716.png)

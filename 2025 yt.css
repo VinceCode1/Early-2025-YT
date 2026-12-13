@@ -6558,4 +6558,46 @@
             margin-right: 6px !important;
             white-space: nowrap !important;
         }
+       
+         /* COMPLETE STYLUS OVERWRITE: Fullscreen Top-Right Player Watch Later & Share Icons (48px) */
+        html #custom-ytp-watch-later#custom-ytp-watch-later#custom-ytp-watch-later::after,
+        html #custom-ytp-share#custom-ytp-share#custom-ytp-share::after {
+            content: none !important;
+            display: none !important;
+            border: none !important;
+            background: none !important;
+        }
+
+        html #custom-ytp-watch-later#custom-ytp-watch-later#custom-ytp-watch-later::before {
+            content: "" !important;
+            display: block !important;
+            flex-shrink: 0 !important;
+            width: 48px !important;
+            height: 48px !important;
+            border-radius: 0 !important;
+            clip-path: none !important;
+            background-color: transparent !important;
+            background-repeat: no-repeat !important;
+            background-position: center !important;
+            background-size: 48px 48px !important;
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTE4IDguNUMxMi43NSA4LjUgOC41IDEyLjc1IDguNSAxOHM0LjI1IDkuNSA5LjUgOS41IDkuNS00LjI1IDkuNS05LjVTMjMuMjUgOC41IDE4IDguNXptMy45IDEzLjhMMTcuMiAxOS41VjEzSDE4Ljd2NS43bDQuMSAyLjQtLjkgMS4yeiIvPjwvc3ZnPg==") !important;
+            filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.5)) !important;
+        }
+
+        html #custom-ytp-share#custom-ytp-share#custom-ytp-share::before {
+            content: "" !important;
+            display: block !important;
+            flex-shrink: 0 !important;
+            width: 48px !important;
+            height: 48px !important;
+            border-radius: 0 !important;
+            clip-path: none !important;
+            background-color: transparent !important;
+            background-repeat: no-repeat !important;
+            background-position: center !important;
+            background-size: 48px 48px !important;
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTE5Ljc4IDE0LjU3di0zLjUzbDYuMTggNi4xOC02LjE4IDYuMTh2LTMuNjJjLTQuNDEgMC03LjUgMS40MS05LjcxIDQuNS44OC00LjQxIDMuNTMtOC44MiA5LjcxLTkuNzF6Ii8+PC9zdmc+") !important;
+            filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.5)) !important;
+        }
+
 }

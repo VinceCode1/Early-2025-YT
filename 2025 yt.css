@@ -6394,4 +6394,168 @@
             position: relative !important;
             z-index: 2 !important;
         }
+                   /* Video Thumbnail Hover Buttons (Watch Later & Add to Queue): Compact 28x28px (not swollen), 6px corners, unfrosted */
+        html body ytd-app ytd-thumbnail-overlay-toggle-button-renderer,
+        html body ytd-app ytd-thumbnail-overlay-toggle-button-renderer #label-container,
+        html body ytd-app ytd-thumbnail ytd-thumbnail-overlay-toggle-button-renderer,
+        html body ytd-app yt-thumbnail-view-model button[aria-label*="Watch later" i],
+        html body ytd-app yt-thumbnail-view-model button[aria-label*="Add to queue" i],
+        html body ytd-app yt-thumbnail-overlay-badge-view-model button {
+            width: 28px !important;
+            height: 28px !important;
+            min-width: 28px !important;
+            min-height: 28px !important;
+            padding: 2px !important;
+            border-radius: 6px !important;
+            background: rgba(15, 15, 15, 0.88) !important;
+            background-color: rgba(15, 15, 15, 0.88) !important;
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+            color: #ffffff !important;
+            opacity: 1 !important;
+        }
+
+        /* Keep the inner icon & hover text label clean without double dark boxes or extra padding */
+        html body ytd-app ytd-thumbnail-overlay-toggle-button-renderer yt-icon,
+        html body ytd-app ytd-thumbnail-overlay-toggle-button-renderer .yt-core-attributed-string,
+        html body ytd-app yt-thumbnail-view-model button[aria-label*="Watch later" i] div,
+        html body ytd-app yt-thumbnail-view-model button[aria-label*="Add to queue" i] div {
+            padding: 0 !important;
+            margin: 0 !important;
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+
+        /* Thin 1px-style 2025 Watch Later clock icon */
+        html body ytd-app ytd-thumbnail-overlay-toggle-button-renderer[aria-label*="Watch later" i] svg path,
+        html body ytd-app yt-thumbnail-view-model button[aria-label*="Watch later" i] svg path {
+            d: path("M14.97 16.95 10 13.87V7h2v5.76l4.03 2.49-1.06 1.7zM12 3c-4.96 0-9 4.04-9 9s4.04 9 9 9 9-4.04 9-9-4.04-9-9-9m0-1c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z") !important;
+            fill: #ffffff !important;
+            stroke: none !important;
+        }
+
+        /* Thin 1px-style 2025 Add to Queue icon */
+        html body ytd-app ytd-thumbnail-overlay-toggle-button-renderer[aria-label*="Add to queue" i] svg path,
+        html body ytd-app yt-thumbnail-view-model button[aria-label*="Add to queue" i] svg path {
+            d: path("M21 16h-7v-1h7v1zm0-5H9v1h12v-1zm0-4H3v1h18V7zm-11 8-7-4v8l7-4z") !important;
+            fill: #ffffff !important;
+            stroke: none !important;
+        }
+
+        /* 1. Channel Title: Roboto font */
+        yt-page-header-view-model h1,
+        yt-page-header-view-model .dynamicTextViewModelH1,
+        yt-page-header-view-model h1 span {
+          font-family: "Roboto", "Arial", sans-serif !important;
+          font-weight: 700 !important;
+        }
+
+        /* 2. 2025 Verification Checkmark (smaller, subtle gray) */
+        yt-page-header-view-model yt-icon.yt-icon-shape,
+        yt-page-header-view-model .badge-style-type-verified yt-icon,
+        yt-page-header-view-model h1 yt-icon {
+          width: 14px !important;
+          height: 14px !important;
+          color: #aaaaaa !important;
+          fill: #aaaaaa !important;
+        }
+
+        /* 3. Metadata Row: Secondary gray Roboto text */
+        yt-page-header-view-model yt-content-metadata-view-model .yt-content-metadata-view-model__metadata-row {
+          display: flex !important;
+          align-items: center !important;
+          flex-wrap: wrap !important;
+          font-family: "Roboto", "Arial", sans-serif !important;
+          font-size: 14px !important;
+          color: #aaaaaa !important;
+        }
+
+        yt-page-header-view-model yt-content-metadata-view-model .yt-content-metadata-view-model__metadata-text,
+        yt-page-header-view-model yt-content-metadata-view-model .yt-content-metadata-view-model__metadata-text span {
+          color: #aaaaaa !important;
+          font-family: "Roboto", "Arial", sans-serif !important;
+          font-weight: 400 !important;
+        }
+
+        /* 4. Replace the 2026 icons/spacers with classic bullet points */
+        yt-page-header-view-model yt-content-metadata-view-model yt-icon,
+        yt-page-header-view-model yt-content-metadata-view-model svg,
+        yt-page-header-view-model yt-content-metadata-view-model .yt-content-metadata-view-model__delimiter {
+          display: none !important;
+        }
+
+        yt-page-header-view-model yt-content-metadata-view-model .yt-content-metadata-view-model__metadata-text:nth-of-type(2)::before,
+        yt-page-header-view-model yt-content-metadata-view-model .yt-content-metadata-view-model__metadata-text:nth-of-type(3)::before {
+          content: "•" !important;
+          margin: 0 5px !important;
+          color: #aaaaaa !important;
+        }
+
+        /* 5. Append " subscribers" and " videos" labels back onto the numbers */
+        yt-page-header-view-model yt-content-metadata-view-model .yt-content-metadata-view-model__metadata-text:nth-of-type(2)::after {
+          content: "\00a0subscribers" !important;
+          color: #aaaaaa !important;
+        }
+
+        yt-page-header-view-model yt-content-metadata-view-model .yt-content-metadata-view-model__metadata-text:nth-of-type(3)::after {
+          content: "\00a0videos" !important;
+          color: #aaaaaa !important;
+        }
+
+        /* Target the exact channel header verification badge wrapper */
+        yt-page-header-view-model .ytIconWrapperHost.ytAttributedStringImageElement {
+          position: relative !important;
+          display: inline-flex !important;
+        }
+
+        /* Hide the rounded 2026 SVG */
+        yt-page-header-view-model .ytIconWrapperHost.ytAttributedStringImageElement svg {
+          opacity: 0 !important;
+        }
+
+        /* Overlay the exact same 24x24 circle (r=11) with un-rounded, flat-ended checkmark corners */
+        yt-page-header-view-model .ytIconWrapperHost.ytAttributedStringImageElement .yt-icon-shape::after {
+          content: "" !important;
+          position: absolute !important;
+          inset: 0 !important;
+          background-color: #ffffff !important;
+          -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1zm-2 16.414l-4.414-4.414 1.414-1.414L10 14.586l7-7 1.414 1.414L10 17.414z'/%3E%3C/svg%3E") no-repeat center / contain !important;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1zm-2 16.414l-4.414-4.414 1.414-1.414L10 14.586l7-7 1.414 1.414L10 17.414z'/%3E%3C/svg%3E") no-repeat center / contain !important;
+        }
+
+        /* Watch Page Subscribed Button (Pure CSS): Bell + "Subscribed" + Chevron */
+        html body ytd-app ytd-subscription-notification-toggle-button-renderer-next button {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: auto !important;
+            min-width: max-content !important;
+            max-width: none !important;
+            padding: 0 14px !important;
+        }
+
+        /* Unlock width on the trailing Chevron wrapper so "Subscribed" sits cleanly to its left */
+        html body ytd-app ytd-subscription-notification-toggle-button-renderer-next button .ytSpecButtonShapeNextSecondaryIcon {
+            display: inline-flex !important;
+            align-items: center !important;
+            width: auto !important;
+            min-width: max-content !important;
+            max-width: none !important;
+            margin: 0 !important;
+            overflow: visible !important;
+        }
+
+        /* Insert white "Subscribed" text directly BEFORE the Chevron (which puts it right between Bell and Chevron) */
+        html body ytd-app ytd-subscription-notification-toggle-button-renderer-next button .ytSpecButtonShapeNextSecondaryIcon::before {
+            content: "Subscribed" !important;
+            display: inline-block !important;
+            font-family: "Roboto", Arial, sans-serif !important;
+            font-size: 15px !important;
+            font-weight: 500 !important;
+            line-height: 20px !important;
+            color: #ffffff !important;
+            margin-left: 6px !important;
+            margin-right: 6px !important;
+            white-space: nowrap !important;
+        }
 }

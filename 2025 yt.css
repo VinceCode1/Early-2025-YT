@@ -6599,5 +6599,132 @@
             background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTE5Ljc4IDE0LjU3di0zLjUzbDYuMTggNi4xOC02LjE4IDYuMTh2LTMuNjJjLTQuNDEgMC03LjUgMS40MS05LjcxIDQuNS44OC00LjQxIDMuNTMtOC44MiA5LjcxLTkuNzF6Ii8+PC9zdmc+") !important;
             filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.5)) !important;
         }
+        /* STYLUS OVERWRITE: Long-Form Watch Action Pills — True Ambient Mode Opacity (Matches Like/Dislike + Share/Ask/Save) */
+        html[dark] ytd-watch-flexy #top-row #actions ytd-menu-renderer button.yt-spec-button-shape-next--tonal,
+        html[dark] ytd-watch-flexy #top-row #actions ytd-segmented-like-dislike-button-renderer button.yt-spec-button-shape-next--tonal,
+        html[dark] ytd-watch-flexy #top-row #actions segmented-like-dislike-button-view-model button,
+        html[dark] ytd-watch-flexy #top-row #actions like-button-view-model button,
+        html[dark] ytd-watch-flexy #top-row #actions dislike-button-view-model button,
+        html[dark] ytd-watch-flexy #top-row #actions yt-button-view-model button.yt-spec-button-shape-next--tonal,
+        html[dark] ytd-watch-flexy #top-row #actions flexible-item-buttons button.yt-spec-button-shape-next--tonal,
+        html[dark] ytd-watch-flexy #top-row #actions button.ytSpecButtonShapeNextTonal {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            background-image: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
 
+        html[dark] ytd-watch-flexy #top-row #actions ytd-menu-renderer button.yt-spec-button-shape-next--tonal:hover,
+        html[dark] ytd-watch-flexy #top-row #actions ytd-segmented-like-dislike-button-renderer button.yt-spec-button-shape-next--tonal:hover,
+        html[dark] ytd-watch-flexy #top-row #actions segmented-like-dislike-button-view-model button:hover,
+        html[dark] ytd-watch-flexy #top-row #actions like-button-view-model button:hover,
+        html[dark] ytd-watch-flexy #top-row #actions dislike-button-view-model button:hover,
+        html[dark] ytd-watch-flexy #top-row #actions yt-button-view-model button.yt-spec-button-shape-next--tonal:hover,
+        html[dark] ytd-watch-flexy #top-row #actions flexible-item-buttons button.yt-spec-button-shape-next--tonal:hover,
+        html[dark] ytd-watch-flexy #top-row #actions button.ytSpecButtonShapeNextTonal:hover {
+            background-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        /* Clear any opaque inner background on the segmented Like/Dislike wrapper so it doesn't double-darken */
+        html[dark] ytd-watch-flexy #top-row #actions segmented-like-dislike-button-view-model,
+        html[dark] ytd-watch-flexy #top-row #actions like-button-view-model,
+        html[dark] ytd-watch-flexy #top-row #actions dislike-button-view-model,
+        html[dark] ytd-watch-flexy #top-row #actions ytd-segmented-like-dislike-button-renderer {
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+
+        /* Strip any new frosted-glass stroke/fill layers & hide the new glass scroll-arrow button on the actions bar */
+        html[dark] ytd-watch-flexy #top-row #actions .ytSpecButtonShapeNextOverlay,
+        html[dark] ytd-watch-flexy #top-row #actions .ytSpecButtonShapeNextEnableBackdropFilterExperiment,
+        html[dark] ytd-watch-flexy #top-row #actions .ytSpecTouchFeedbackShapeStroke {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        html[dark] ytd-watch-flexy #top-row #actions #right-arrow,
+        html[dark] ytd-watch-flexy #top-row #actions #left-arrow,
+        html[dark] ytd-watch-flexy #top-row #actions .yt-horizontal-list-renderer-arrow {
+            display: none !important;
+        }
+
+        /* STYLUS OVERWRITE: Long-Form Watch Action Pills — True Ambient Mode Opacity (Clears Segmented Wrapper #272727) */
+        html[dark] ytd-watch-flexy #top-row #actions ytd-menu-renderer button.yt-spec-button-shape-next--tonal,
+        html[dark] ytd-watch-flexy #top-row #actions ytd-segmented-like-dislike-button-renderer button.yt-spec-button-shape-next--tonal,
+        html[dark] ytd-watch-flexy #top-row #actions segmented-like-dislike-button-view-model button,
+        html[dark] ytd-watch-flexy #top-row #actions like-button-view-model button,
+        html[dark] ytd-watch-flexy #top-row #actions dislike-button-view-model button,
+        html[dark] ytd-watch-flexy #top-row #actions yt-button-view-model button.yt-spec-button-shape-next--tonal,
+        html[dark] ytd-watch-flexy #top-row #actions flexible-item-buttons button.yt-spec-button-shape-next--tonal,
+        html[dark] ytd-watch-flexy #top-row #actions button.ytSpecButtonShapeNextTonal {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            background-image: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        html[dark] ytd-watch-flexy #top-row #actions ytd-menu-renderer button.yt-spec-button-shape-next--tonal:hover,
+        html[dark] ytd-watch-flexy #top-row #actions ytd-segmented-like-dislike-button-renderer button.yt-spec-button-shape-next--tonal:hover,
+        html[dark] ytd-watch-flexy #top-row #actions segmented-like-dislike-button-view-model button:hover,
+        html[dark] ytd-watch-flexy #top-row #actions like-button-view-model button:hover,
+        html[dark] ytd-watch-flexy #top-row #actions dislike-button-view-model button:hover,
+        html[dark] ytd-watch-flexy #top-row #actions yt-button-view-model button.yt-spec-button-shape-next--tonal:hover,
+        html[dark] ytd-watch-flexy #top-row #actions flexible-item-buttons button.yt-spec-button-shape-next--tonal:hover,
+        html[dark] ytd-watch-flexy #top-row #actions button.ytSpecButtonShapeNextTonal:hover {
+            background-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        /* Clear the opaque rgb(39, 39, 39) background on .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper */
+        html[dark] ytd-watch-flexy #top-row #actions .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper,
+        html[dark] ytd-watch-flexy #top-row #actions segmented-like-dislike-button-view-model,
+        html[dark] ytd-watch-flexy #top-row #actions like-button-view-model,
+        html[dark] ytd-watch-flexy #top-row #actions dislike-button-view-model,
+        html[dark] ytd-watch-flexy #top-row #actions ytd-segmented-like-dislike-button-renderer {
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+
+        /* Strip any new frosted-glass stroke/fill layers & hide the new glass scroll-arrow button on the actions bar */
+        html[dark] ytd-watch-flexy #top-row #actions .ytSpecButtonShapeNextOverlay,
+        html[dark] ytd-watch-flexy #top-row #actions .ytSpecButtonShapeNextEnableBackdropFilterExperiment,
+        html[dark] ytd-watch-flexy #top-row #actions .ytSpecTouchFeedbackShapeStroke {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        html[dark] ytd-watch-flexy #top-row #actions #right-arrow,
+        html[dark] ytd-watch-flexy #top-row #actions #left-arrow,
+        html[dark] ytd-watch-flexy #top-row #actions .yt-horizontal-list-renderer-arrow {
+            display: none !important;
+        }
+
+        /* Voice search modal: Roboto font */
+        ytd-voice-search-dialog-renderer,
+        ytd-voice-search-dialog-renderer #prompt,
+        ytd-voice-search-dialog-renderer #transcript,
+        ytd-voice-search-dialog-renderer yt-formatted-string,
+        ytd-voice-search-dialog-renderer div,
+        ytd-voice-search-dialog-renderer span {
+            font-family: "Roboto", "YouTube Sans", Arial, sans-serif !important;
+        }
+
+        /* Voice search modal: 2025 thin 1px X close icon */
+        ytd-voice-search-dialog-renderer #exit-button svg path {
+            d: path("M12.7 12l6.6 6.6-.7.7-6.6-6.6-6.6 6.6-.7-.7 6.6-6.6-6.7-6.6.7-.7 6.6 6.6 6.6-6.6.7.7-6.6 6.6z") !important;
+            fill: #ffffff !important;
+        }
+
+        /* Voice search modal: solid filled white microphone icon */
+        ytd-voice-search-dialog-renderer #microphone svg path {
+            d: path("M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z") !important;
+            fill: #ffffff !important;
+        }
 }
